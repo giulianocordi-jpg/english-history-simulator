@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crown & Legacy: English History Persona Simulator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel for historical headings & Inter for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp thematic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: '#f8f5ee',
+                        ink: '#1e1b18',
+                        royalRed: '#7f1d1d',
+                        royalGold: '#b45309',
+                        slateNavy: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-900 text-slate-800 font-sans min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-950 border-b border-amber-500/30 text-amber-50 py-4 px-6 shadow-md sticky top-0 z-20">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-amber-600/20 border border-amber-500/50 flex items-center justify-center text-amber-400">
+                    <i class="fa-solid fa-crown text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wider text-amber-400">CROWN &amp; LEGACY</h1>
+                    <p class="text-xs text-slate-400">High School English History Persona Simulator</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openAvatarStudio()" class="text-xs sm:text-sm bg-red-900 hover:bg-red-800 text-amber-100 border border-amber-500/40 px-3 py-2 rounded-lg transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+                    <span>Avatar Studio</span>
+                </button>
+                <button onclick="openRosterModal()" class="text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700 px-3 py-2 rounded-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Historical Roster</span>
+                </button>
+                <button onclick="resetSimulator()" id="nav-restart-btn" class="hidden text-xs sm:text-sm bg-amber-600 hover:bg-amber-500 text-slate-950 font-semibold px-3 py-2 rounded-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Restart</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-10">
+        <div class="w-full max-w-4xl">
+
+            <!-- SCREEN 1: WELCOME / INTRO -->
+            <section id="screen-intro" class="bg-parchment rounded-2xl shadow-2xl border border-amber-900/20 overflow-hidden transition-all duration-300">
+                <div class="bg-gradient-to-r from-slate-900 via-red-950 to-slate-900 p-8 sm:p-12 text-center text-white relative">
+                    <div class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold uppercase tracking-widest mb-4">
+                        Interactive History Lab &bull; Roman Britain to Industrial Revolution
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-amber-100 mb-4 leading-tight">
+                        Who Would You Be in English History?
+                    </h2>
+                    <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                        Journey across eight distinct eras—from Roman Britain and the Anglo-Saxon kingdoms to the Tudor Renaissance and the Industrial Revolution. Face 7 pivotal dilemmas to discover which iconic figure matches your leadership style, intellect, and moral compass.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-10">
+                    <!-- Visual Era Preview Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+                        <div class="relative rounded-xl overflow-hidden h-28 border border-amber-900/20 shadow-sm group">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Alfred_the_Great_statue%2C_Winchester.jpg/400px-Alfred_the_Great_statue%2C_Winchester.jpg" onerror="this.src='https://placehold.co/400x300/78350f/fef3c7?text=Anglo-Saxon+Era'" alt="King Alfred the Great" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex items-end p-2.5">
+                                <span class="text-xs font-serif font-bold text-amber-200">Anglo-Saxon Era</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden h-28 border border-amber-900/20 shadow-sm group">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Darnley_stage_3.jpg/400px-Darnley_stage_3.jpg" onerror="this.src='https://placehold.co/400x300/7f1d1d/fef3c7?text=Tudor+Crown'" alt="Queen Elizabeth I" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex items-end p-2.5">
+                                <span class="text-xs font-serif font-bold text-amber-200">Tudor Era</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden h-28 border border-amber-900/20 shadow-sm group">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/GodfreyKneller-IsaacNewton-1689.jpg/400px-GodfreyKneller-IsaacNewton-1689.jpg" onerror="this.src='https://placehold.co/400x300/1e293b/fef3c7?text=Scientific+Age'" alt="Sir Isaac Newton" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex items-end p-2.5">
+                                <span class="text-xs font-serif font-bold text-amber-200">Enlightenment</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden h-28 border border-amber-900/20 shadow-sm group">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Ada_Byron_daguerreotype_by_Antoine_Claudet_1843_or_1850.jpg/400px-Ada_Byron_daguerreotype_by_Antoine_Claudet_1843_or_1850.jpg" onerror="this.src='https://placehold.co/400x300/312e81/fef3c7?text=Industrial+Age'" alt="Ada Lovelace" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex items-end p-2.5">
+                                <span class="text-xs font-serif font-bold text-amber-200">Industrial Age</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                        <div class="bg-white/80 p-4 rounded-xl border border-stone-200 shadow-sm">
+                            <div class="text-amber-700 text-xl mb-2"><i class="fa-solid fa-scale-balanced"></i></div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">7 Historical Dilemmas</h3>
+                            <p class="text-xs text-slate-600">Make tough choices on governance, science, liberty, and industrial progress.</p>
+                        </div>
+                        <div class="bg-white/80 p-4 rounded-xl border border-stone-200 shadow-sm">
+                            <div class="text-red-800 text-xl mb-2"><i class="fa-solid fa-chess-knight"></i></div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">8 Distinct Eras</h3>
+                            <p class="text-xs text-slate-600">From Boudica &amp; Alfred the Great to Mary Wollstonecraft &amp; Isambard Kingdom Brunel.</p>
+                        </div>
+                        <div class="bg-white/80 p-4 rounded-xl border border-stone-200 shadow-sm">
+                            <div class="text-slate-800 text-xl mb-2"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Classroom Ready</h3>
+                            <p class="text-xs text-slate-600">Includes primary-source quotes, key milestones, and critical thinking prompts.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-red-900 hover:bg-red-800 text-amber-50 font-bold rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3 text-base">
+                            <span>Begin Your Historical Journey</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="openAvatarStudio()" class="w-full sm:w-auto px-6 py-4 bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold rounded-xl border border-amber-500/40 shadow-md hover:shadow-lg transition flex items-center justify-center gap-2.5 text-base">
+                            <i class="fa-solid fa-palette"></i>
+                            <span>Create AI Historical Avatar</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: QUIZ / SCENARIOS -->
+            <section id="screen-quiz" class="hidden bg-parchment rounded-2xl shadow-2xl border border-amber-900/20 overflow-hidden">
+                <!-- Progress Header -->
+                <div class="bg-slate-900 px-6 py-4 text-white">
+                    <div class="flex justify-between items-center text-xs sm:text-sm font-medium text-amber-300 mb-2">
+                        <span id="question-counter">Scenario 1 of 7</span>
+                        <span id="era-badge" class="bg-slate-800 px-2.5 py-0.5 rounded-md border border-slate-700 text-slate-300">Theme: Power &amp; Diplomacy</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                        <div id="progress-bar" class="bg-gradient-to-r from-amber-500 to-red-600 h-2.5 rounded-full transition-all duration-500" style="width: 14%"></div>
+                    </div>
+                </div>
+
+                <!-- Question Body -->
+                <div class="p-6 sm:p-10">
+                    <!-- Thematic Scenario Illustration Banner -->
+                    <div class="relative w-full h-36 sm:h-44 rounded-xl overflow-hidden mb-6 border border-amber-900/20 shadow-sm">
+                        <img id="question-image" src="" onerror="this.src='https://placehold.co/800x300/1e293b/fbbf24?text=Historical+Scenario'" alt="Historical Era Illustration" class="w-full h-full object-cover object-center transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent flex items-end p-4 sm:p-5">
+                            <h3 id="question-title" class="font-serif text-xl sm:text-2xl font-bold text-amber-100 drop-shadow">
+                                Scenario Title
+                            </h3>
+                        </div>
+                    </div>
+
+                    <p id="question-context" class="text-slate-700 text-sm sm:text-base mb-6 leading-relaxed bg-amber-100/50 p-4 rounded-xl border-l-4 border-amber-600">
+                        Scenario context description goes here.
+                    </p>
+
+                    <!-- Options Container -->
+                    <div id="options-container" class="space-y-3">
+                        <!-- Options injected via JS -->
+                    </div>
+
+                    <!-- Navigation Footer -->
+                    <div class="mt-8 pt-4 border-t border-stone-200 flex justify-between items-center">
+                        <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 disabled:opacity-30 disabled:pointer-events-none flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Previous</span>
+                        </button>
+                        <span class="text-xs text-slate-400 italic hidden sm:inline">Select the response that best reflects your instinct</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 3: RESULT & CHARACTER DOSSIER -->
+            <section id="screen-result" class="hidden bg-parchment rounded-2xl shadow-2xl border border-amber-900/20 overflow-hidden">
+                <!-- Banner -->
+                <div id="result-banner" class="bg-gradient-to-r from-slate-900 via-red-950 to-slate-900 p-6 sm:p-10 text-white relative">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <!-- Historical Portrait Frame -->
+                        <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-slate-800 border-2 border-amber-400 overflow-hidden shrink-0 shadow-xl">
+                            <img id="result-portrait" src="" alt="Character Portrait" class="w-full h-full object-cover object-top">
+                            <div id="result-emblem" class="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-lg bg-slate-950/90 border border-amber-400/60 flex items-center justify-center text-amber-300 text-sm shadow">
+                                <!-- Icon injected via JS -->
+                            </div>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-sparkles"></i>
+                                <span id="result-match-pct">92% Historical Match</span>
+                            </div>
+                            <h2 id="result-name" class="font-serif text-3xl sm:text-4xl font-extrabold text-white">
+                                Character Name
+                            </h2>
+                            <p id="result-title" class="text-amber-300 font-medium text-sm sm:text-base mt-1">
+                                Title &amp; Lifespan (1533 – 1603)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dossier Content -->
+                <div class="p-6 sm:p-10 space-y-8">
+                    <!-- Famous Quote -->
+                    <blockquote class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm relative">
+                        <i class="fa-solid fa-quote-left text-amber-500/30 text-3xl absolute top-3 left-4"></i>
+                        <p id="result-quote" class="font-serif italic text-slate-800 text-base sm:text-lg pl-8">
+                            "Quote text goes here."
+                        </p>
+                    </blockquote>
+
+                    <!-- Two Column Details: Biography & Trait Breakdown -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Historical Profile -->
+                        <div class="lg:col-span-2 space-y-5">
+                            <div>
+                                <h4 class="font-serif font-bold text-slate-900 text-lg border-b border-stone-300 pb-1 mb-2">
+                                    Why You Matched
+                                </h4>
+                                <p id="result-why" class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                    Explanation of match.
+                                </p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-serif font-bold text-slate-900 text-lg border-b border-stone-300 pb-1 mb-2">
+                                    Historical Significance
+                                </h4>
+                                <p id="result-bio" class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                    Biography text.
+                                </p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-serif font-bold text-slate-900 text-lg border-b border-stone-300 pb-1 mb-2">
+                                    Key Milestones
+                                </h4>
+                                <ul id="result-milestones" class="space-y-2 text-sm text-slate-700">
+                                    <!-- Milestones injected via JS -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Trait Alignment Meters -->
+                        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm h-fit">
+                            <h4 class="font-serif font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-simple text-amber-600"></i>
+                                <span>Your Leadership Profile</span>
+                            </h4>
+                            <div id="traits-container" class="space-y-4">
+                                <!-- Progress bars injected via JS -->
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-stone-100">
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Runner-Up Match</p>
+                                <p id="runner-up-text" class="text-sm font-bold text-slate-800">Sir Isaac Newton</p>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-stone-100">
+                                <button onclick="openAvatarStudioWithMatch()" class="w-full py-2.5 px-3 bg-gradient-to-r from-red-900 to-amber-800 hover:from-red-800 hover:to-amber-700 text-amber-50 font-semibold text-xs rounded-lg shadow transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    <span>Generate My AI Avatar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Classroom Critical Thinking Box -->
+                    <div class="bg-slate-900 text-slate-100 p-6 rounded-xl border border-amber-500/30">
+                        <div class="flex items-center gap-2 text-amber-400 font-serif font-bold text-base mb-2">
+                            <i class="fa-solid fa-pen-nib"></i>
+                            <span>High School Reflection &amp; Discussion Prompt</span>
+                        </div>
+                        <p id="result-prompt" class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Discussion question goes here.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="copySummary()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm rounded-lg transition flex items-center gap-2">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>Copy Result for Class Assignment</span>
+                            </button>
+                            <button onclick="resetSimulator()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm rounded-lg border border-slate-600 transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>Retake Simulation</span>
+                            </button>
+                        </div>
+                        <p id="copy-feedback" class="text-xs text-emerald-400 mt-2 hidden font-medium">
+                            <i class="fa-solid fa-check"></i> Summary copied to clipboard! Ready to paste into your worksheet.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 4: AI HISTORICAL & MYTHOLOGICAL AVATAR CREATOR -->
+            <section id="screen-avatar" class="hidden bg-parchment rounded-2xl shadow-2xl border border-amber-900/20 overflow-hidden">
+                <!-- Header Banner -->
+                <div class="bg-gradient-to-r from-slate-950 via-red-950 to-slate-900 p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-500/30">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>AI Portrait Atelier</span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-amber-100">
+                            English History &amp; Mythology Avatar Creator
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-1">
+                            Design your personal classroom portrait inspired by legendary British monarchs, rebels, scholars, or mythical heroes.
+                        </p>
+                    </div>
+                    <button onclick="closeAvatarStudio()" class="self-start sm:self-center px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-200 text-xs sm:text-sm font-semibold rounded-lg border border-slate-600 transition flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                </div>
+
+                <!-- Studio Workspace -->
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left Controls (7 cols) -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Step 1: Archetype Selection -->
+                        <div>
+                            <label class="block font-serif font-bold text-slate-900 text-sm mb-2">
+                                1. Choose Historical or Mythological Archetype
+                            </label>
+                            <select id="avatar-archetype" onchange="updateAvatarPreviewHint()" class="w-full bg-white border-2 border-stone-300 focus:border-amber-600 rounded-xl px-4 py-3 text-sm font-medium text-slate-800 outline-none transition">
+                                <optgroup label="Mythological & Legendary Britain">
+                                    <option value="King Arthur — Legendary Pendragon King of Camelot holding Excalibur in misty Avalon">King Arthur (Mythological King of Camelot)</option>
+                                    <option value="Morgan le Fay — Enigmatic Sorceress of Avalon with celestial astrolabe and medieval velvet robes">Morgan le Fay (Enchantress of Avalon)</option>
+                                    <option value="Robin Hood — Outlaw Archer of Sherwood Forest in Lincoln green hood with longbow">Robin Hood (Legendary Outlaw of Sherwood)</option>
+                                    <option value="Merlin — Wise Celtic Druid and Royal Advisor with oak staff and ancient runes">Merlin (Mythical Prophet &amp; Sage)</option>
+                                    <option value="Britannia — Classical Guardian Spirit of Britain with Corinthian helmet, trident, and shield">Britannia (Mythological Personification of Britain)</option>
+                                </optgroup>
+                                <optgroup label="Historical Eras (Roman Britain to Industrial Revolution)">
+                                    <option value="Queen Boudica — Fierce Celtic Iceni Warrior Queen in bronze torc and tartan cloak">Queen Boudica (Roman Britain, 1st Century)</option>
+                                    <option value="King Alfred the Great — Anglo-Saxon Scholar-King of Wessex in royal crown and chainmail">King Alfred the Great (Anglo-Saxon Era, 9th Century)</option>
+                                    <option value="Eleanor of Aquitaine — Medieval Queen and Stateswoman in jewel-toned silk gown and circlet">Eleanor of Aquitaine (High Middle Ages, 12th Century)</option>
+                                    <option value="Queen Elizabeth I — Tudor Renaissance Monarch in ornate embroidered ruff collar and pearls">Queen Elizabeth I (Tudor Renaissance, 16th Century)</option>
+                                    <option value="Oliver Cromwell — 17th-Century Puritan Parliamentary Commander in steel cuirass and white collar">Oliver Cromwell (English Civil War, 17th Century)</option>
+                                    <option value="Sir Isaac Newton — Enlightenment Natural Philosopher holding a glass prism and brass telescope">Sir Isaac Newton (Scientific Revolution, 17th Century)</option>
+                                    <option value="Mary Wollstonecraft — Georgian Enlightenment Writer in Regency attire holding a quill and books">Mary Wollstonecraft (Georgian Enlightenment, 18th Century)</option>
+                                    <option value="Isambard Kingdom Brunel — Victorian Industrial Pioneer in stovepipe top hat before iron steamships and bridges">Isambard Kingdom Brunel (Industrial Revolution, 19th Century)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- Step 2: Student Appearance & Persona Details -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-serif font-bold text-slate-900 text-sm mb-1.5">
+                                    2. Student Name / Title (Optional)
+                                </label>
+                                <input id="avatar-student-name" type="text" maxlength="40" placeholder="e.g., Lady Clara of Oxford" class="w-full bg-white border-2 border-stone-300 focus:border-amber-600 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block font-serif font-bold text-slate-900 text-sm mb-1.5">
+                                    3. Artistic Medium &amp; Style
+                                </label>
+                                <select id="avatar-style" class="w-full bg-white border-2 border-stone-300 focus:border-amber-600 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none transition">
+                                    <option value="dramatic Renaissance oil painting with rich chiaroscuro lighting and museum brushwork">Tudor &amp; Renaissance Oil Painting</option>
+                                    <option value="Pre-Raphaelite romantic painting with luminous colors, intricate floral details, and golden light">Pre-Raphaelite Mythic Art</option>
+                                    <option value="medieval illuminated manuscript portrait with gold leaf accents and rich pigments">Medieval Illuminated Manuscript</option>
+                                    <option value="19th-century Victorian sepia and hand-tinted studio daguerreotype portrait">Victorian Studio Daguerreotype</option>
+                                    <option value="cinematic historical epic concept art, dramatic lighting, highly detailed costume">Cinematic Historical Concept Art</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Custom Features & Props -->
+                        <div>
+                            <label class="block font-serif font-bold text-slate-900 text-sm mb-1.5">
+                                4. Personalize Appearance &amp; Iconic Props
+                            </label>
+                            <textarea id="avatar-custom-details" rows="2" placeholder="Describe hair, glasses, expression, or symbolic items (e.g., curly dark hair, round glasses, holding an ancient map and compass)..." class="w-full bg-white border-2 border-stone-300 focus:border-amber-600 rounded-xl px-4 py-2.5 text-sm text-slate-800 outline-none transition"></textarea>
+                            <!-- Quick Attribute Chips -->
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                <button type="button" onclick="appendAvatarTag('wearing round scholarly spectacles')" class="text-xs bg-amber-100/80 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-md border border-amber-300 transition">+ Scholarly Glasses</button>
+                                <button type="button" onclick="appendAvatarTag('holding a leather-bound book and quill')" class="text-xs bg-amber-100/80 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-md border border-amber-300 transition">+ Book &amp; Quill</button>
+                                <button type="button" onclick="appendAvatarTag('wearing a royal velvet cloak and gold brooch')" class="text-xs bg-amber-100/80 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-md border border-amber-300 transition">+ Royal Cloak</button>
+                                <button type="button" onclick="appendAvatarTag('standing before misty English castles and cliffs')" class="text-xs bg-amber-100/80 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-md border border-amber-300 transition">+ Castle Backdrop</button>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <div class="pt-2">
+                            <button id="btn-generate-avatar" onclick="generateHistoricalAvatar()" class="w-full py-4 px-6 bg-red-900 hover:bg-red-800 text-amber-50 font-bold rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-3 text-base">
+                                <i class="fa-solid fa-sparkles text-amber-300"></i>
+                                <span>Forge My Historical Avatar</span>
+                            </button>
+                            <p id="avatar-error-msg" class="hidden text-xs text-red-700 font-semibold mt-2 bg-red-100 border border-red-300 p-2.5 rounded-lg"></p>
+                        </div>
+                    </div>
+
+                    <!-- Right Portrait Canvas (5 cols) -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="w-full max-w-sm bg-slate-900 rounded-2xl p-3 border-4 border-amber-600/70 shadow-2xl relative">
+                            <!-- Aspect Ratio Square Frame -->
+                            <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center">
+                                <!-- Initial Empty State -->
+                                <div id="avatar-placeholder-state" class="text-center p-6">
+                                    <div class="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mx-auto mb-3 text-2xl">
+                                        <i class="fa-solid fa-crown"></i>
+                                    </div>
+                                    <p class="font-serif text-amber-200 font-bold text-sm mb-1">Your Portrait Frame</p>
+                                    <p class="text-xs text-slate-400">Customize your historical or mythological persona and click Forge to paint your portrait.</p>
+                                </div>
+
+                                <!-- Loading Spinner State -->
+                                <div id="avatar-loading-state" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-10">
+                                    <div class="w-12 h-12 border-4 border-amber-500/30 border-t-amber-400 rounded-full animate-spin mb-4"></div>
+                                    <p class="font-serif text-amber-300 font-bold text-sm animate-pulse">Painting Your Historical Portrait...</p>
+                                    <p class="text-xs text-slate-400 mt-1">Mixing pigments &amp; crafting period attire</p>
+                                </div>
+
+                                <!-- Generated Image -->
+                                <img id="avatar-result-image" src="" alt="Generated Student Historical Avatar" class="hidden w-full h-full object-cover">
+                            </div>
+
+                            <!-- Portrait Nameplate -->
+                            <div class="mt-3 bg-slate-950 border border-amber-500/30 rounded-lg py-2 px-3 text-center">
+                                <p id="avatar-plate-title" class="font-serif text-amber-300 font-bold text-xs sm:text-sm truncate">
+                                    King Arthur &bull; Mythological Britain
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Download Action (Shown once generated) -->
+                        <div id="avatar-download-bar" class="hidden w-full max-w-sm mt-4 flex gap-2">
+                            <button type="button" onclick="downloadCurrentAvatar()" id="btn-download-avatar" class="flex-1 py-2.5 px-4 bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Download Portrait (PNG)</span>
+                            </button>
+                            <button type="button" onclick="generateHistoricalAvatar()" class="py-2.5 px-3.5 bg-slate-800 hover:bg-slate-700 text-amber-200 font-semibold text-xs sm:text-sm rounded-xl border border-slate-600 transition" title="Regenerate variation">
+                                <i class="fa-solid fa-rotate"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-500 text-xs py-4 px-6 text-center border-t border-slate-800">
+        <p>Crown &amp; Legacy &bull; Designed for High School English History &amp; Humanities Curriculum</p>
+    </footer>
+
+    <!-- Modal: Historical Roster (Explore all characters) -->
+    <div id="roster-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-parchment rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-amber-500/40 overflow-hidden">
+            <div class="bg-slate-900 px-6 py-4 flex justify-between items-center text-white">
+                <h3 class="font-serif text-lg font-bold text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>English History Roster (8 Figures)</span>
+                </h3>
+                <button onclick="closeRosterModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="roster-list" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Populated by JS -->
+            </div>
+            <div class="bg-stone-200/70 px-6 py-3 text-right">
+                <button onclick="closeRosterModal()" class="px-4 py-2 bg-slate-900 text-white text-sm font-semibold rounded-lg hover:bg-slate-800">
+                    Close Roster
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. HISTORICAL CHARACTERS DATABASE (8 DISTINCT ERAS UP TO THE INDUSTRIAL REVOLUTION) ---
+        const characters = [
+            {
+                id: "boudica",
+                name: "Queen Boudica",
+                title: "Celtic Warrior Queen of the Iceni (c. 30 – 61 AD)",
+                era: "1. Roman Britain (1st Century)",
+                icon: "fa-khanda",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Boudica_statue%2C_Westminster.jpg/500px-Boudica_statue%2C_Westminster.jpg",
+                fallbackColor: "7f1d1d",
+                quote: "Win the battle or perish: that is what I, a woman, will do; you men can live on in slavery if that is what you want.",
+                why: "You value freedom, honor, and loyalty above comfort or submission. When your community is betrayed or oppressed, you respond with fearless defiance and passionate leadership.",
+                bio: "After the Roman Empire annexed the Iceni kingdom and brutalized her family, Boudica united neighboring British tribes in 60–61 AD, destroying Camulodunum (Colchester), Londinium (London), and Verulamium before her final defeat.",
+                milestones: [
+                    "60 AD: United the Iceni and Trinovantes tribes against Roman occupation.",
+                    "60 AD: Burned Roman Londinium, forcing Emperor Nero to consider abandoning Britain.",
+                    "Legacy: Celebrated for centuries as Britain's earliest symbol of resistance and liberty."
+                ],
+                prompt: "Almost everything we know about Boudica comes from Roman historians like Tacitus—her enemies. How do historians evaluate sources written by the 'victors'?",
+                traits: { authority: 8, intellect: 5, rebellion: 10, empathy: 6, pragmatism: 2 }
+            },
+            {
+                id: "alfred",
+                name: "King Alfred the Great",
+                title: "King of Wessex & Defender of the Anglo-Saxons (849 – 899)",
+                era: "2. Anglo-Saxon England (9th Century)",
+                icon: "fa-shield-halved",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Alfred_the_Great_statue%2C_Winchester.jpg/500px-Alfred_the_Great_statue%2C_Winchester.jpg",
+                fallbackColor: "78350f",
+                quote: "I desired to live worthily as long as I lived, and to leave after my life, to the men who should come after me, the memory of me in good works.",
+                why: "You combine resilient defense with a deep belief in education, law, and cultural renewal. Even when cornered, you rebuild systematically rather than giving in to despair.",
+                bio: "The only English monarch styled 'the Great', Alfred successfully defended Wessex against the Viking Great Heathen Army, fortified towns (burhs), reformed English law, and championed literacy by translating Latin books into Old English.",
+                milestones: [
+                    "878 AD: Rallied from the Somerset marshes to defeat the Vikings at the Battle of Edington.",
+                    "880s: Built a network of fortified towns (burhs) and a permanent navy.",
+                    "890s: Established court schools and commissioned the Anglo-Saxon Chronicle."
+                ],
+                prompt: "Alfred believed that widespread illiteracy had weakened his kingdom just as much as Viking raids. Why did he view education as essential to national survival?",
+                traits: { authority: 8, intellect: 8, rebellion: 3, empathy: 7, pragmatism: 9 }
+            },
+            {
+                id: "eleanor",
+                name: "Eleanor of Aquitaine",
+                title: "Queen of England & Medieval Stateswoman (c. 1122 – 1204)",
+                era: "3. High Middle Ages (12th Century)",
+                icon: "fa-chess-queen",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Eleanor_of_Aquitaine_effigy_Fontevraud.jpg/500px-Eleanor_of_Aquitaine_effigy_Fontevraud.jpg",
+                fallbackColor: "581c87",
+                quote: "What is life without love, honor, and the courage to command one's own destiny?",
+                why: "You possess sharp political intuition, cultural sophistication, and fierce resilience. Whether negotiating across rival courts or patronizing the arts, you never let others define your limits.",
+                bio: "Duchess of Aquitaine in her own right, Eleanor became Queen of France and later Queen of England through marriage to Henry II. She shaped Angevin politics, patronized troubadour literature, and ruled England as regent during Richard the Lionheart's absence.",
+                milestones: [
+                    "1154: Crowned Queen of England alongside King Henry II, uniting vast territories.",
+                    "1170s: Transformed Poitiers into a renowned center of medieval literature and chivalry.",
+                    "1189–1199: Governed England effectively as regent while Richard I was on Crusade."
+                ],
+                prompt: "In a feudal society dominated by male monarchs and barons, Eleanor wielded immense diplomatic power across Europe. How did land ownership and patronage allow her to shape medieval politics?",
+                traits: { authority: 9, intellect: 8, rebellion: 6, empathy: 5, pragmatism: 9 }
+            },
+            {
+                id: "elizabeth1",
+                name: "Queen Elizabeth I",
+                title: "The Virgin Queen & Tudor Sovereign (1533 – 1603)",
+                era: "4. Tudor Renaissance (16th Century)",
+                icon: "fa-crown",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Darnley_stage_3.jpg/500px-Darnley_stage_3.jpg",
+                fallbackColor: "991b1b",
+                quote: "I know I have the body but of a weak and feeble woman; but I have the heart and stomach of a king, and of a king of England too.",
+                why: "You balance fierce authority with calculated diplomacy. Rather than rushing into ideological extremes, you prefer strategic compromise, stability, and maintaining control over chaotic situations.",
+                bio: "Ascending to the throne in 1558 amidst bitter religious division, Elizabeth I established the Elizabethan Religious Settlement, defeated the Spanish Armada in 1588, and presided over a golden age of English drama and exploration.",
+                milestones: [
+                    "1559: Passed the Acts of Supremacy and Uniformity to stabilize England's church.",
+                    "1588: Defeated the Spanish Armada, securing England's naval dominance.",
+                    "1590s: Patronized the English Renaissance, including William Shakespeare."
+                ],
+                prompt: "Elizabeth I famously used 'strategic delay'—refusing to marry or name an heir for decades—to keep rivals guessing. In politics, is strategic ambiguity a strength or a flaw?",
+                traits: { authority: 9, intellect: 8, rebellion: 3, empathy: 5, pragmatism: 10 }
+            },
+            {
+                id: "cromwell",
+                name: "Oliver Cromwell",
+                title: "Parliamentary Commander & Lord Protector (1599 – 1658)",
+                era: "5. English Civil War (17th Century)",
+                icon: "fa-gavel",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Oliver_Cromwell_by_Samuel_Cooper.jpg/500px-Oliver_Cromwell_by_Samuel_Cooper.jpg",
+                fallbackColor: "334155",
+                quote: "Necessity hath no law.",
+                why: "When you believe an institution has become corrupt or tyrannical, you are willing to tear it down completely and rebuild society according to strict moral discipline and conviction.",
+                bio: "A Puritan Member of Parliament who became a brilliant cavalry commander, Cromwell led the New Model Army to victory in the English Civil War, signed the death warrant of King Charles I, and ruled the Commonwealth as Lord Protector.",
+                milestones: [
+                    "1645: Helped forge the disciplined New Model Army, defeating Royalist forces.",
+                    "1649: Supported the trial and execution of King Charles I, abolishing the monarchy.",
+                    "1653: Became Lord Protector of England, Scotland, and Ireland."
+                ],
+                prompt: "Oliver Cromwell fought to overthrow an absolute monarch, yet ended up ruling with near-dictatorial authority himself. Why do revolutions often struggle to preserve liberty?",
+                traits: { authority: 10, intellect: 6, rebellion: 9, empathy: 2, pragmatism: 7 }
+            },
+            {
+                id: "newton",
+                name: "Sir Isaac Newton",
+                title: "Architect of Classical Physics & Mathematician (1643 – 1727)",
+                era: "6. Scientific Revolution (17th–18th Century)",
+                icon: "fa-atom",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/GodfreyKneller-IsaacNewton-1689.jpg/500px-GodfreyKneller-IsaacNewton-1689.jpg",
+                fallbackColor: "1e3a8a",
+                quote: "If I have seen further it is by standing on the shoulders of Giants.",
+                why: "You trust empirical evidence, logic, and deep analytical focus over popular opinion or tradition. You believe the universe operates on discoverable laws and prefer solving complex problems at their root.",
+                bio: "A central figure of the Scientific Revolution, Isaac Newton formulated the laws of motion and universal gravitation, co-invented calculus, and revolutionized optics—fundamentally reshaping how humanity understood the physical world.",
+                milestones: [
+                    "1665–1666: Developed calculus and theories of optics during the Great Plague.",
+                    "1687: Published 'Philosophiæ Naturalis Principia Mathematica'.",
+                    "1703: Elected President of the Royal Society in London."
+                ],
+                prompt: "Newton transformed science while also serving as Warden of the Royal Mint, aggressively prosecuting counterfeiters. How does a scientist's personal temperament affect their public legacy?",
+                traits: { authority: 5, intellect: 10, rebellion: 6, empathy: 3, pragmatism: 8 }
+            },
+            {
+                id: "wollstonecraft",
+                name: "Mary Wollstonecraft",
+                title: "Enlightenment Philosopher & Rights Advocate (1759 – 1797)",
+                era: "7. Georgian Enlightenment (18th Century)",
+                icon: "fa-feather-pointed",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Mary_Wollstonecraft_by_John_Opie_%28c._1797%29.jpg/500px-Mary_Wollstonecraft_by_John_Opie_%28c._1797%29.jpg",
+                fallbackColor: "0f766e",
+                quote: "I do not wish women to have power over men; but over themselves.",
+                why: "You use sharp reason and moral courage to challenge social inequality. You believe true progress happens when every individual has equal access to education, dignity, and self-determination.",
+                bio: "Writing during the Age of Enlightenment and the French Revolution, Mary Wollstonecraft argued in 'A Vindication of the Rights of Woman' (1792) that women are not naturally inferior to men, but appear so only because they lack equal education.",
+                milestones: [
+                    "1787: Published 'Thoughts on the Education of Daughters', advocating rational schooling.",
+                    "1792: Published 'A Vindication of the Rights of Woman', a foundational feminist text.",
+                    "1796: Published 'Letters Written in Sweden, Norway, and Denmark', blending travel and philosophy."
+                ],
+                prompt: "Wollstonecraft argued that Enlightenment ideals of 'reason' and 'natural rights' were incomplete if half of humanity was excluded from education. How did she connect women's education to the health of society as a whole?",
+                traits: { authority: 3, intellect: 9, rebellion: 8, empathy: 10, pragmatism: 5 }
+            },
+            {
+                id: "brunel",
+                name: "Isambard Kingdom Brunel",
+                title: "Visionary Civil Engineer & Industrial Pioneer (1806 – 1859)",
+                era: "8. Industrial Revolution (19th Century)",
+                icon: "fa-gears",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Isambard_Kingdom_Brunel_Standing_Before_the_Launching_Chains_of_the_Great_Eastern.jpg/500px-Isambard_Kingdom_Brunel_Standing_Before_the_Launching_Chains_of_the_Great_Eastern.jpg",
+                fallbackColor: "4338ca",
+                quote: "I am opposed to the laying down of rules or conditions to be observed in the construction of bridges lest the progress of improvement tomorrow might be embarrassed or shackled.",
+                why: "You are an audacious builder and problem-solver who refuses to accept 'impossible' as an answer. You harness technology, ambition, and engineering to physically reshape the modern world.",
+                bio: "One of the most ingenious figures of the Industrial Revolution, Brunel designed the Great Western Railway, revolutionary tunnels and bridges like the Clifton Suspension Bridge, and the first propeller-driven transatlantic iron steamships.",
+                milestones: [
+                    "1833: Appointed Chief Engineer of the Great Western Railway linking London and Bristol.",
+                    "1838: Launched the SS Great Western, pioneering regular transatlantic steamship travel.",
+                    "1858: Completed the colossal SS Great Eastern, the largest ship built in the 19th century."
+                ],
+                prompt: "Industrial innovators like Brunel dramatically shrank travel times across Britain and the Atlantic, but rapid industrialization also transformed labor and the environment. How should we weigh technological audacity against its social costs?",
+                traits: { authority: 7, intellect: 9, rebellion: 6, empathy: 4, pragmatism: 10 }
+            }
+        ];
+
+        // --- 2. QUIZ SCENARIOS (7 QUESTIONS SPANNING ROMAN BRITAIN TO INDUSTRIAL REVOLUTION) ---
+        const questions = [
+            {
+                theme: "Governance & Crisis",
+                title: "1. A Divided Kingdom",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Armada_Portrait_of_Elizabeth_I.jpg/800px-Armada_Portrait_of_Elizabeth_I.jpg",
+                context: "Your nation is split between two hostile factions on the brink of civil conflict. Both sides demand that you crush their rivals immediately. How do you respond?",
+                options: [
+                    {
+                        text: "Craft a clever compromise that gives both sides just enough to keep the peace while keeping ultimate power in your hands.",
+                        weights: { authority: 3, intellect: 2, rebellion: 0, empathy: 1, pragmatism: 4 }
+                    },
+                    {
+                        text: "Raise a disciplined army to overthrow the corrupt ruling order and enforce a strict new moral republic.",
+                        weights: { authority: 4, intellect: 0, rebellion: 4, empathy: 0, pragmatism: 2 }
+                    },
+                    {
+                        text: "Fortify your borders, unite local leaders through law and education, and rebuild the realm's resilience.",
+                        weights: { authority: 3, intellect: 3, rebellion: 0, empathy: 2, pragmatism: 4 }
+                    },
+                    {
+                        text: "Publish a bold philosophical treatise exposing the irrationality of tyranny and demanding equal rights for citizens.",
+                        weights: { authority: 0, intellect: 4, rebellion: 3, empathy: 4, pragmatism: 1 }
+                    }
+                ]
+            },
+            {
+                theme: "Truth & Innovation",
+                title: "2. Challenging Accepted Wisdom",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Isaac_Newton%27s_Principia_1687.jpg/800px-Isaac_Newton%27s_Principia_1687.jpg",
+                context: "You discover evidence that a centuries-old belief held by powerful institutions is completely wrong. Presenting your proof will make you powerful enemies.",
+                options: [
+                    {
+                        text: "Publish the mathematical and empirical laws anyway. Truth does not bend to social comfort.",
+                        weights: { authority: 1, intellect: 4, rebellion: 2, empathy: 0, pragmatism: 2 }
+                    },
+                    {
+                        text: "Build a full-scale engineering prototype—a bridge, railway, or steamship—that proves your breakthrough in action.",
+                        weights: { authority: 2, intellect: 3, rebellion: 2, empathy: 1, pragmatism: 4 }
+                    },
+                    {
+                        text: "Write an impassioned Enlightenment manifesto arguing that reason and education must replace blind tradition.",
+                        weights: { authority: 0, intellect: 4, rebellion: 3, empathy: 4, pragmatism: 1 }
+                    },
+                    {
+                        text: "Use the discovery strategically—reveal only what strengthens your political alliances.",
+                        weights: { authority: 3, intellect: 2, rebellion: 0, empathy: 0, pragmatism: 4 }
+                    }
+                ]
+            },
+            {
+                theme: "Liberty & Rebellion",
+                title: "3. Facing Tyranny or Invasion",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Boudica_statue%2C_Westminster.jpg/800px-Boudica_statue%2C_Westminster.jpg",
+                context: "An oppressive ruler or foreign empire strips fundamental liberties from your people. Polite petitions have been ignored for years.",
+                options: [
+                    {
+                        text: "Unite neighboring tribes and launch a fierce, direct revolt to drive the invaders out completely.",
+                        weights: { authority: 3, intellect: 0, rebellion: 4, empathy: 2, pragmatism: 0 }
+                    },
+                    {
+                        text: "Put the ruler on trial in the name of Parliament and abolish the old regime altogether.",
+                        weights: { authority: 4, intellect: 1, rebellion: 4, empathy: 0, pragmatism: 2 }
+                    },
+                    {
+                        text: "Retreat to a strategic stronghold, reorganize your forces, and negotiate a lasting peace from a position of strength.",
+                        weights: { authority: 3, intellect: 3, rebellion: 1, empathy: 2, pragmatism: 4 }
+                    },
+                    {
+                        text: "Challenge the moral legitimacy of oppression through persuasive writing that awakens public conscience.",
+                        weights: { authority: 0, intellect: 4, rebellion: 3, empathy: 4, pragmatism: 1 }
+                    }
+                ]
+            },
+            {
+                theme: "Progress & Society",
+                title: "4. Transforming the Nation",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Clifton_Suspension_Bridge-9350.jpg/800px-Clifton_Suspension_Bridge-9350.jpg",
+                context: "Your society is entering a period of rapid change. Traditionalists fear disruption, while reformers demand bold action. What is your top priority?",
+                options: [
+                    {
+                        text: "Construct monumental railways, tunnels, and iron steamships to connect cities and accelerate industrial progress.",
+                        weights: { authority: 2, intellect: 3, rebellion: 2, empathy: 1, pragmatism: 4 }
+                    },
+                    {
+                        text: "Expand schools and translate essential knowledge into the common language so ordinary people can learn.",
+                        weights: { authority: 3, intellect: 4, rebellion: 1, empathy: 3, pragmatism: 3 }
+                    },
+                    {
+                        text: "Champion equal education and legal independence for women and marginalized citizens.",
+                        weights: { authority: 0, intellect: 3, rebellion: 3, empathy: 4, pragmatism: 2 }
+                    },
+                    {
+                        text: "Maintain a strong royal court and diplomatic network to keep rival nobles and foreign powers in check.",
+                        weights: { authority: 4, intellect: 2, rebellion: 0, empathy: 1, pragmatism: 4 }
+                    }
+                ]
+            },
+            {
+                theme: "Communication & Influence",
+                title: "5. Your Greatest Weapon",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Anglo-Saxon_Chronicle_Peterborough.jpg/800px-Anglo-Saxon_Chronicle_Peterborough.jpg",
+                context: "If you had to persuade an entire nation to follow a new path, which instrument would you rely on most?",
+                options: [
+                    {
+                        text: "A majestic speech before your troops or court, appealing to national pride, duty, and heritage.",
+                        weights: { authority: 4, intellect: 2, rebellion: 0, empathy: 2, pragmatism: 3 }
+                    },
+                    {
+                        text: "A revolutionary philosophical book that dismantles prejudice with pure logic and human empathy.",
+                        weights: { authority: 0, intellect: 4, rebellion: 3, empathy: 4, pragmatism: 1 }
+                    },
+                    {
+                        text: "A groundbreaking scientific treatise or engineering marvel that speaks through undeniable physical results.",
+                        weights: { authority: 1, intellect: 4, rebellion: 2, empathy: 0, pragmatism: 3 }
+                    },
+                    {
+                        text: "Fearless personal example on the front lines—showing you are willing to risk everything alongside your followers.",
+                        weights: { authority: 3, intellect: 0, rebellion: 4, empathy: 2, pragmatism: 0 }
+                    }
+                ]
+            },
+            {
+                theme: "Personal Sacrifice",
+                title: "6. The Cost of Greatness",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Eleanor_of_Aquitaine_effigy_Fontevraud.jpg/800px-Eleanor_of_Aquitaine_effigy_Fontevraud.jpg",
+                context: "Achieving your life's mission requires sacrificing personal comfort, social acceptance, or family life. How do you view that trade-off?",
+                options: [
+                    {
+                        text: "I am bound by sacred duty to statecraft and sovereignty; personal desires must always come second to power and stability.",
+                        weights: { authority: 4, intellect: 2, rebellion: 0, empathy: 1, pragmatism: 4 }
+                    },
+                    {
+                        text: "I willingly immerse myself in solitary calculation or relentless engineering work—breakthroughs matter more than fame.",
+                        weights: { authority: 1, intellect: 4, rebellion: 2, empathy: 0, pragmatism: 3 }
+                    },
+                    {
+                        text: "Liberty and righteous conviction are worth risking imprisonment, battle, or ruin.",
+                        weights: { authority: 3, intellect: 0, rebellion: 4, empathy: 2, pragmatism: 0 }
+                    },
+                    {
+                        text: "I will endure social criticism to speak out for human dignity, education, and justice.",
+                        weights: { authority: 0, intellect: 3, rebellion: 3, empathy: 4, pragmatism: 2 }
+                    }
+                ]
+            },
+            {
+                theme: "Historical Legacy",
+                title: "7. How Should History Remember You?",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Isambard_Kingdom_Brunel_Standing_Before_the_Launching_Chains_of_the_Great_Eastern.jpg/800px-Isambard_Kingdom_Brunel_Standing_Before_the_Launching_Chains_of_the_Great_Eastern.jpg",
+                context: "Centuries from now, high school students will study your life. Which headline would make you proudest?",
+                options: [
+                    {
+                        text: "'The Sovereign Who Presided Over a Golden Age of Stability and Diplomacy'",
+                        weights: { authority: 4, intellect: 2, rebellion: 0, empathy: 1, pragmatism: 4 }
+                    },
+                    {
+                        text: "'The Genius Who Decoded the Laws of Nature or Engineered the Industrial Age'",
+                        weights: { authority: 1, intellect: 4, rebellion: 2, empathy: 0, pragmatism: 3 }
+                    },
+                    {
+                        text: "'The Rebel Commander Who Shattered an Empire's Grip'",
+                        weights: { authority: 3, intellect: 0, rebellion: 4, empathy: 1, pragmatism: 0 }
+                    },
+                    {
+                        text: "'The Thinker Who Championed Education, Reason, and Equal Human Rights'",
+                        weights: { authority: 0, intellect: 3, rebellion: 3, empathy: 4, pragmatism: 2 }
+                    }
+                ]
+            }
+        ];
+
+        // --- 3. APPLICATION STATE ---
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let lastScreenBeforeAvatar = 'screen-intro';
+        let lastMatchedCharacterId = null;
+
+        // --- 4. CORE NAVIGATION FUNCTIONS ---
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers.fill(null);
+            document.getElementById('screen-intro').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-avatar').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('nav-restart-btn').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function resetSimulator() {
+            currentQuestionIndex = 0;
+            userAnswers.fill(null);
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-avatar').classList.add('hidden');
+            document.getElementById('screen-intro').classList.remove('hidden');
+            document.getElementById('nav-restart-btn').classList.add('hidden');
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            const total = questions.length;
+
+            document.getElementById('question-counter').textContent = `Scenario ${currentQuestionIndex + 1} of ${total}`;
+            document.getElementById('era-badge').textContent = `Theme: ${q.theme}`;
+            const pct = Math.round(((currentQuestionIndex + 1) / total) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('question-title').textContent = q.title;
+            document.getElementById('question-context').textContent = q.context;
+            const qImg = document.getElementById('question-image');
+            qImg.src = q.image;
+            qImg.alt = q.title;
+
+            document.getElementById('btn-prev').disabled = (currentQuestionIndex === 0);
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 sm:p-5 rounded-xl border-2 transition-all duration-200 flex items-start gap-4 group ${
+                    isSelected
+                        ? 'bg-amber-100 border-amber-600 shadow-md'
+                        : 'bg-white hover:bg-amber-50/70 border-stone-200 hover:border-amber-400'
+                }`;
+                btn.onclick = () => selectOption(idx);
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center font-serif font-bold text-sm shrink-0 transition-colors ${
+                        isSelected
+                            ? 'bg-amber-600 text-white'
+                            : 'bg-slate-100 text-slate-700 group-hover:bg-amber-200 group-hover:text-slate-900'
+                    }">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-1">
+                        ${opt.text}
+                    </span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            renderQuestion();
+
+            setTimeout(() => {
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    calculateAndShowResults();
+                }
+            }, 260);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        // --- 5. MATCHING ALGORITHM ---
+        function calculateAndShowResults() {
+            const rawTotals = { authority: 0, intellect: 0, rebellion: 0, empathy: 0, pragmatism: 0 };
+
+            userAnswers.forEach((ansIdx, qIdx) => {
+                if (ansIdx !== null) {
+                    const weights = questions[qIdx].options[ansIdx].weights;
+                    for (let trait in rawTotals) {
+                        rawTotals[trait] += weights[trait];
+                    }
+                }
+            });
+
+            const maxUserVal = Math.max(...Object.values(rawTotals), 1);
+            const normalizedUser = {};
+            for (let trait in rawTotals) {
+                normalizedUser[trait] = Math.round((rawTotals[trait] / maxUserVal) * 10);
+            }
+
+            const maxPossibleDistance = Math.sqrt(5 * Math.pow(10, 2));
+
+            const scoredCharacters = characters.map(char => {
+                let sumSq = 0;
+                for (let trait in normalizedUser) {
+                    const diff = normalizedUser[trait] - char.traits[trait];
+                    sumSq += diff * diff;
+                }
+                const distance = Math.sqrt(sumSq);
+                const similarityPct = Math.max(55, Math.min(99, Math.round((1 - distance / maxPossibleDistance) * 100)));
+                return { ...char, similarityPct };
+            });
+
+            scoredCharacters.sort((a, b) => b.similarityPct - a.similarityPct);
+
+            const winner = scoredCharacters[0];
+            const runnerUp = scoredCharacters[1];
+
+            displayResultScreen(winner, runnerUp, normalizedUser);
+        }
+
+        function displayResultScreen(winner, runnerUp, userTraits) {
+            lastMatchedCharacterId = winner.id;
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-avatar').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+            document.getElementById('copy-feedback').classList.add('hidden');
+
+            const portraitImg = document.getElementById('result-portrait');
+            portraitImg.src = winner.image;
+            portraitImg.alt = winner.name;
+            portraitImg.onerror = function() {
+                this.src = `https://placehold.co/300x300/${winner.fallbackColor}/fef3c7?text=${encodeURIComponent(winner.name)}`;
+            };
+
+            document.getElementById('result-emblem').innerHTML = `<i class="fa-solid ${winner.icon}"></i>`;
+            document.getElementById('result-match-pct').textContent = `${winner.similarityPct}% Historical Alignment`;
+            document.getElementById('result-name').textContent = winner.name;
+            document.getElementById('result-title').textContent = `${winner.title} • ${winner.era}`;
+
+            document.getElementById('result-quote').textContent = `"${winner.quote}"`;
+            document.getElementById('result-why').textContent = winner.why;
+            document.getElementById('result-bio').textContent = winner.bio;
+            document.getElementById('result-prompt').textContent = winner.prompt;
+            document.getElementById('runner-up-text').textContent = `${runnerUp.name} (${runnerUp.similarityPct}%)`;
+
+            const milestonesEl = document.getElementById('result-milestones');
+            milestonesEl.innerHTML = winner.milestones.map(m => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-scroll text-amber-700 mt-1 text-xs"></i>
+                    <span>${m}</span>
+                </li>
+            `).join('');
+
+            const traitLabels = {
+                authority: "Statecraft & Authority",
+                intellect: "Analytical Intellect",
+                rebellion: "Defiance & Reform",
+                empathy: "Humanitarian Empathy",
+                pragmatism: "Strategic Pragmatism"
+            };
+
+            const traitsEl = document.getElementById('traits-container');
+            traitsEl.innerHTML = Object.keys(traitLabels).map(key => {
+                const score = userTraits[key];
+                const pct = score * 10;
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                            <span>${traitLabels[key]}</span>
+                            <span>${score}/10</span>
+                        </div>
+                        <div class="w-full bg-stone-200 rounded-full h-2">
+                            <div class="bg-red-800 h-2 rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            window.currentResultSummary = `Crown & Legacy: English History Persona Result\n` +
+                `Matched Figure: ${winner.name} (${winner.similarityPct}% Match)\n` +
+                `Era: ${winner.era}\n` +
+                `Why I Matched: ${winner.why}\n` +
+                `Reflection Prompt: ${winner.prompt}`;
+        }
+
+        // --- 6. CLIPBOARD & MODAL UTILITIES ---
+        function copySummary() {
+            const textToCopy = window.currentResultSummary || "";
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand("copy");
+                document.getElementById('copy-feedback').classList.remove('hidden');
+            } catch (err) {
+                console.error("Failed to copy text", err);
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function openRosterModal() {
+            const listEl = document.getElementById('roster-list');
+            listEl.innerHTML = characters.map(c => `
+                <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex items-start gap-3.5">
+                    <div class="relative w-14 h-14 rounded-xl bg-slate-900 overflow-hidden shrink-0 border border-amber-500/40">
+                        <img src="${c.image}" onerror="this.src='https://placehold.co/150x150/${c.fallbackColor}/fef3c7?text=${encodeURIComponent(c.name.split(' ')[0])}'" alt="${c.name}" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid ${c.icon} text-amber-700 text-xs"></i>
+                            <h4 class="font-serif font-bold text-slate-900 text-sm">${c.name}</h4>
+                        </div>
+                        <p class="text-xs text-amber-700 font-medium mb-1">${c.era}</p>
+                        <p class="text-xs text-slate-600 line-clamp-2">${c.bio}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('roster-modal').classList.remove('hidden');
+        }
+
+        function closeRosterModal() {
+            document.getElementById('roster-modal').classList.add('hidden');
+        }
+
+        // --- 7. AI HISTORICAL & MYTHOLOGICAL AVATAR CREATOR ---
+        function openAvatarStudio() {
+            const screens = ['screen-intro', 'screen-quiz', 'screen-result'];
+            for (const id of screens) {
+                const el = document.getElementById(id);
+                if (el && !el.classList.contains('hidden')) {
+                    lastScreenBeforeAvatar = id;
+                    break;
+                }
+            }
+            screens.forEach(id => document.getElementById(id).classList.add('hidden'));
+            document.getElementById('screen-avatar').classList.remove('hidden');
+            updateAvatarPreviewHint();
+        }
+
+        function openAvatarStudioWithMatch() {
+            openAvatarStudio();
+            if (lastMatchedCharacterId) {
+                const matchedChar = characters.find(c => c.id === lastMatchedCharacterId);
+                if (matchedChar) {
+                    const selectEl = document.getElementById('avatar-archetype');
+                    for (let i = 0; i < selectEl.options.length; i++) {
+                        if (selectEl.options[i].value.startsWith(matchedChar.name)) {
+                            selectEl.selectedIndex = i;
+                            break;
+                        }
+                    }
+                    updateAvatarPreviewHint();
+                }
+            }
+        }
+
+        function closeAvatarStudio() {
+            document.getElementById('screen-avatar').classList.add('hidden');
+            document.getElementById(lastScreenBeforeAvatar || 'screen-intro').classList.remove('hidden');
+        }
+
+        function updateAvatarPreviewHint() {
+            const archetypeSelect = document.getElementById('avatar-archetype');
+            const studentName = document.getElementById('avatar-student-name').value.trim();
+            const plateEl = document.getElementById('avatar-plate-title');
+            if (!archetypeSelect || !plateEl) return;
+            const shortArchetype = archetypeSelect.value.split('—')[0].trim();
+            plateEl.textContent = studentName
+                ? `${studentName} • ${shortArchetype}`
+                : `${shortArchetype} • Historical Portrait`;
+        }
+
+        function appendAvatarTag(tagText) {
+            const textarea = document.getElementById('avatar-custom-details');
+            if (!textarea) return;
+            const current = textarea.value.trim();
+            if (current.includes(tagText)) return;
+            textarea.value = current ? `${current}, ${tagText}` : tagText;
+        }
+
+        async function fetchImageWithBackoff(url, payload, maxRetries = 2) {
+            let delay = 1000;
+            let lastError = null;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok) {
+                        const apiMsg = data?.error?.message || `HTTP ${response.status}`;
+                        throw new Error(apiMsg);
+                    }
+                    return data;
+                } catch (err) {
+                    lastError = err;
+                    if (attempt === maxRetries) throw lastError;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function buildIllustratedAvatarFallback(archetypeText, studentName) {
+            const title = archetypeText.split('—')[0].trim();
+            const isMyth = /arthur|morgan|robin|merlin|britannia/i.test(title);
+            const bgGrad1 = isMyth ? '#312e81' : '#7f1d1d';
+            const bgGrad2 = '#0f172a';
+            const crestIcon = isMyth ? '⚔️' : '👑';
+            const displayLabel = (studentName || title).replace(/[<>&"']/g, '');
+            const subLabel = title.replace(/[<>&"']/g, '');
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+                <defs>
+                    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+                        <stop offset="0%" stop-color="${bgGrad1}"/>
+                        <stop offset="100%" stop-color="${bgGrad2}"/>
+                    </radialGradient>
+                    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fde68a"/>
+                        <stop offset="50%" stop-color="#d97706"/>
+                        <stop offset="100%" stop-color="#92400e"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" fill="url(#bg)"/>
+                <circle cx="256" cy="220" r="155" fill="none" stroke="url(#gold)" stroke-width="4" stroke-dasharray="10 6" opacity="0.65"/>
+                <circle cx="256" cy="220" r="138" fill="#1e293b" stroke="url(#gold)" stroke-width="6"/>
+                <circle cx="256" cy="185" r="46" fill="#f5d0a9"/>
+                <path d="M168 335 C175 265, 337 265, 344 335 Z" fill="url(#gold)"/>
+                <path d="M210 150 Q256 105 302 150 L294 166 Q256 142 218 166 Z" fill="#b45309"/>
+                <text x="256" y="128" font-size="34" text-anchor="middle">${crestIcon}</text>
+                <rect x="46" y="388" width="420" height="82" rx="14" fill="#090d16" stroke="url(#gold)" stroke-width="2.5"/>
+                <text x="256" y="424" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#fef3c7" text-anchor="middle">${displayLabel}</text>
+                <text x="256" y="450" font-family="sans-serif" font-size="13" fill="#fbbf24" text-anchor="middle">${subLabel}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function downloadCurrentAvatar() {
+            const resultImg = document.getElementById('avatar-result-image');
+            if (!resultImg || !resultImg.src) return;
+
+            const archetype = document.getElementById('avatar-archetype').value;
+            const studentName = document.getElementById('avatar-student-name').value.trim();
+            const safeSlug = (studentName || archetype.split('—')[0]).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            const filename = `${safeSlug}-avatar.png`;
+
+            if (resultImg.src.startsWith('data:image/png')) {
+                const link = document.createElement('a');
+                link.href = resultImg.src;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                return;
+            }
+
+            // Convert SVG or other image formats to a crisp 512x512 PNG via Canvas
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, 512, 512);
+                const pngUrl = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.href = pngUrl;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            };
+            img.src = resultImg.src;
+        }
+
+        async function generateHistoricalAvatar() {
+            const archetype = document.getElementById('avatar-archetype').value;
+            const style = document.getElementById('avatar-style').value;
+            const customDetails = document.getElementById('avatar-custom-details').value.trim();
+            const studentName = document.getElementById('avatar-student-name').value.trim();
+
+            const btn = document.getElementById('btn-generate-avatar');
+            const loadingState = document.getElementById('avatar-loading-state');
+            const placeholderState = document.getElementById('avatar-placeholder-state');
+            const resultImg = document.getElementById('avatar-result-image');
+            const downloadBar = document.getElementById('avatar-download-bar');
+            const errorMsg = document.getElementById('avatar-error-msg');
+
+            // Reset UI states
+            errorMsg.classList.add('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-60', 'cursor-not-allowed');
+            loadingState.classList.remove('hidden');
+
+            const detailClause = customDetails
+                ? `The subject has the following personal features and props: ${customDetails}.`
+                : 'Expressive, dignified high school student scholar or noble hero pose.';
+
+            const prompt = `A square chest-up historical character avatar portrait inspired by ${archetype}. ` +
+                `Artistic style: ${style}. ${detailClause} ` +
+                `Authentic period clothing, historical atmosphere, balanced composition, clean portrait framing with no text or watermarks.`;
+
+            const apiKey = "";
+            const endpoints = [
+                {
+                    url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`,
+                    payload: {
+                        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                        generationConfig: {
+                            responseModalities: ['IMAGE'],
+                            imageConfig: { aspectRatio: "1:1" }
+                        }
+                    }
+                },
+                {
+                    url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`,
+                    payload: {
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: {
+                            responseModalities: ['TEXT', 'IMAGE']
+                        }
+                    }
+                }
+            ];
+
+            let imageUrl = null;
+            let lastErrDetail = "";
+
+            for (const ep of endpoints) {
+                try {
+                    const result = await fetchImageWithBackoff(ep.url, ep.payload, 2);
+                    const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData && p.inlineData.data);
+                    if (part) {
+                        imageUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+                        break;
+                    }
+                } catch (err) {
+                    lastErrDetail = err?.message || "Connection blocked";
+                }
+            }
+
+            try {
+                if (!imageUrl) {
+                    imageUrl = buildIllustratedAvatarFallback(archetype, studentName);
+                    errorMsg.textContent = `AI image service unavailable (${lastErrDetail || 'no image returned'}). Generated a custom heraldic portrait emblem instead!`;
+                    errorMsg.classList.remove('hidden');
+                }
+
+                resultImg.src = imageUrl;
+                resultImg.classList.remove('hidden');
+                placeholderState.classList.add('hidden');
+                downloadBar.classList.remove('hidden');
+                updateAvatarPreviewHint();
+            } finally {
+                loadingState.classList.add('hidden');
+                btn.disabled = false;
+                btn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+        }
+    </script>
+</body>
+</html>
